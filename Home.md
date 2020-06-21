@@ -44,7 +44,7 @@ menuSystem:
           Welcome to my awesome app.
           It was quite easy to configure it!
 ```
-This is still not actually a menu because it doesn't provide any options to choose. Let's add a couple.  
+This is still not actually a menu system because it doesn't provide any options to choose. Let's add a couple.  
 ```yaml
 menuSystem:
  # Home Menu
@@ -55,6 +55,7 @@ menuSystem:
     items:
       - name: "option1"
         text: "Option One"
+
       - name: "option2"
         text: "Option Two"
 ```
@@ -64,4 +65,54 @@ What happened here:
   - Option One
   - Option Two  
   
-But... it is still not a menu.  
+But... it is still not a menu system because it can't go to the chosen menu.  
+To do this, let's add two other menus and link the items with them by "gotoMenu" attribute:  
+```yaml
+menuSystem:
+  # Home Menu
+  - name: "home"
+    text: |
+          Welcome to my awesome app.
+          It was quite easy to configure it!
+    items:
+      - name: "option1"
+        text: "Option One"
+        gotoMenu: "menuOne"
+
+      - name: "option2"
+        text: "Option Two"
+        gotoMenu: "menuTwo"
+  
+  # Menu One
+  - name: "menuOne"
+    text: "Welcome to Menu One!"
+
+  # Menu Two
+  - name: "menuTwo"
+    text: "Welcome to Menu Two!"
+```
+Well done!  
+Save the myfirstmenu.yml file somewhere to the project resources.  
+## Running the Menu System
+Now we are finally ready for returning to Java code to enable the menu.  
+Open the class of your app where you want the menu to be called.  
+```java
+import org.prifizapps.walkers.MenuWalkerInitiator;
+import java.io.IOException;
+import java.io.InputStream;
+
+public class MyFirstMenuClass {
+
+    public void runMenuSystem() throws IOException {
+        InputStream inputStream = this.getClass().getResourceAsStream("myfirstmenu.yml");
+        MenuWalkerInitiator.initMenu(inputStream).run();
+    }
+
+}
+```
+That's it! You've just added a CLI menu system to your application by typing only 2 lines of java code!  
+Now you can run your app and type "Option One" for going to Menu One or "Option Two" for going to Menu Two.
+## Interaction With the Client Code
+Well, now you're able to configure the menu system and run it from your Java app.  
+But the menu system should interact with application's business logic.  
+To do this, the adapters should be used.  
