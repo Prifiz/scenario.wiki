@@ -116,3 +116,4 @@ Now you can run your app and type "Option One" for going to Menu One or "Option 
 Well, now you're able to configure the menu system and run it from your Java app.  
 But the menu system should interact with application's business logic.  
 To do this, the adapters should be used.  
+The adapter is a class extending org.prifizapps.adapters.CommandLineAdapter.
