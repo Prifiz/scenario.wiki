@@ -206,6 +206,7 @@ When the run() method is called, the menu system performs self-diagnostic in ord
 * Frames (Menus) Without Text - it menu has no text to display, it will disappoint the user.
 * Menu Items Without Text - the user is expected to choose the option but doesn't see those options.
 * Multiple Home Frames - there should be only one starting point (property: - home) in the menu system. Otherwise, it is impossible to start iterating over it.  
+  
 By default, all the validations above are enabled. Any validation violation will stop the application with the appropriate error message.  
 The validations can be disabled:  
 ```java
