@@ -58,15 +58,8 @@ menuSystem:
 ```  
 Currently, only three properties are supported:  
 * home - menu with this property value is the starting point to iterate over the menu system
-* exit - menu with this property value is the end of the menu system. It is used in menu validations.
+* exit - menu with this property value is the end of the menu system. It is used in [menu validations](https://github.com/Prifiz/scenario/wiki#menu-system-validations).
 * noInput - menu with this property value won't require any user input.  
-E.g. if the menu has this properties attribute values:  
-```yaml
-properties:
-  - exit
-  - noInput
-```
-the menu won't wait for any user input, and the whole menu system will stop the execution.  
   
 This is still not actually a menu system because it doesn't provide any options to choose. Let's add a couple.  
 ```yaml
@@ -206,5 +199,20 @@ That's all! Our menu system is ready to use!
 # Menu System Validations
 The library provides in-build menu validations.  
 When the run() method is called, the menu system performs self-diagnostic in order to find some issues with the menu system architecture, such as:  
-* Dead Ends - menus which lead to nowhere. The 
+* Dead Ends - menus which lead to nowhere. The only exception is a menu with _**exit**_ property value.
+* Duplicated Frames - menus (or frames) with the equal names. Each menu name should be unique to be correctly referenced.
+* Duplicated Items - 2 or more items of the same menu with equal names. Menu options should be unique, otherwise they're not the options.
+* Endless Cycles - the situation when while iterating the menu by some route, the exit menu can't be reached.
+* Frames (Menus) Without Text - it menu has no text to display, it will disappoint the user.
+* Menu Items Without Text - the user is expected to choose the option but doesn't see those options.
+* Multiple Home Frames - there should be only one starting point (property: - home) in the menu system. Otherwise, it is impossible to start iterating over it.  
+By default, all the validations above are enabled. Any validation violation will stop the application with the appropriate error message.  
+The validations can be disabled:  
+```java
+MenuWalkerInitiator.initMenu(inputStream)
+    .disableInBuiltValidation()
+    .run();
+```
 # Input Check
+
+# Input Alternatives
