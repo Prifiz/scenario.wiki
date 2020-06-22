@@ -8,7 +8,8 @@ Each time when we write the CLI application on Java, we have to answer the follo
 * which menu should be displayed when user chooses the action or types some text?
 * how to prevent the user from typing incorrect value?
 * how to call the needed business logic when some action is chosen?
-* how to be sure that menu won't fall into never-ending cycle (user won't be able to exit the app)?  
+* how to be sure that menu won't fall into never-ending cycle (user won't be able to exit the app)?
+* how to separate the menu system from the other application parts, so it can be easily replaced with another UI if needed?  
 ... and many others.
   
 It leads to nested _**if**_ or _**switch**_ statements, input control classes and other boilerplate code.  
@@ -44,11 +45,36 @@ menuSystem:
           Welcome to my awesome app.
           It was quite easy to configure it!
 ```
+Then we should tell our menu system that the defined menu is the starting point to iterate. To do this, the _properties_ attribute should be added:  
+```yaml
+menuSystem:
+ # Home Menu
+  - name: "home"
+    properties:
+      - home
+    text: |
+          Welcome to my awesome app.
+          It was quite easy to configure it!
+```  
+Currently, only three properties are supported:  
+* home - menu with this property value is the starting point to iterate over the menu system
+* exit - menu with this property value is the end of the menu system. It is used in menu validations.
+* noInput - menu with this property value won't require any user input.  
+E.g. if the menu has this properties attribute values:  
+```yaml
+properties:
+  - exit
+  - noInput
+```
+the menu won't wait for any user input, and the whole menu system will stop the execution.  
+  
 This is still not actually a menu system because it doesn't provide any options to choose. Let's add a couple.  
 ```yaml
 menuSystem:
  # Home Menu
   - name: "home"
+    properties:
+      - home
     text: |
           Welcome to my awesome app.
           It was quite easy to configure it!
@@ -71,6 +97,8 @@ To do this, let's add two other menus and link the items with them by "gotoMenu"
 menuSystem:
   # Home Menu
   - name: "home"
+    properties:
+      - home
     text: |
           Welcome to my awesome app.
           It was quite easy to configure it!
@@ -176,5 +204,7 @@ MenuWalkerInitiator.initMenu(inputStream)
 Now the menu system will find our adapter and link it.  
 That's all! Our menu system is ready to use!  
 # Menu System Validations
-
+The library provides in-build menu validations.  
+When the run() method is called, the menu system performs self-diagnostic in order to find some issues with the menu system architecture, such as:  
+* Dead Ends - menus which lead to nowhere. The 
 # Input Check
