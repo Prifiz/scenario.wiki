@@ -173,4 +173,8 @@ MenuWalkerInitiator.initMenu(inputStream)
     .registerAdapter(new AdditionAdapter())
     .run();
 ```  
-Now the menu system will find our adapter and link it.
+Now the menu system will find our adapter and link it.  
+That's all! Our menu system is ready to use!  
+# Menu System Validations
+
+# Input Check
