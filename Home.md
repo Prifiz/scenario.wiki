@@ -216,4 +216,4 @@ MenuWalkerInitiator.initMenu(inputStream)
 ```
 # Input Check
 
-# Input Alternatives
+# Input Alternatives (Shortcuts)
