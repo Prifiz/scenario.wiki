@@ -115,5 +115,62 @@ Now you can run your app and type "Option One" for going to Menu One or "Option 
 ## Interaction With the Client Code
 Well, now you're able to configure the menu system and run it from your Java app.  
 But the menu system should interact with application's business logic.  
-To do this, the adapters should be used.  
-The adapter is a class extending org.prifizapps.adapters.CommandLineAdapter.
+To do this, the adapter classes should be used.  
+### How to create an adapter
+Create a class implementing org.prifizapps.adapters.CommandLineAdapter interface. E.g. if your application is a calculator, the AdditionAdapter class can be created like the following:
+```java
+// Adapter example
+public class AdditionAdapter implements CommandLineAdapter {
+
+    private String addFirst;
+    private String addSecond;
+
+    Calculator calculator = new CalculatorImpl();
+
+    public String execute() {
+        int first = Integer.parseInt(addFirst);
+        int second = Integer.parseInt(addSecond);
+        return String.valueOf(calculator.add(first, second));
+    }
+}
+```
+Here, the Calculator instance is an example of your application class which implements some business logic.  
+The adapter interacts with the menu system by one of the following ways:  
+* Menu system can set some adapter's field value
+* Menu system can call the adapter's execute() method
+* Menu system can first set the field value and then call execute() method
+
+When the adapter is created, the field and methods bindings should be added to menu configuration via "bindings" attribute.  
+This code binds the specified field:  
+```yaml
+  - name: "addFirst"
+    text: "Enter first value:"
+    gotoMenu: "addSecond"
+    bindings: { field: "addFirst" }
+```
+It means that when user inputs the requested first value, the entered value will be set to "addFirst" field of any found adapter class.  
+If you want to bind a field of the only specific class, you should just add the class name reference before the field name:  
+```yaml
+bindings: { field: "AdditionAdapter.addFirst" }
+```  
+> :warning: In the current library version, the multiple adapters can't be specified. For example, you **can't** configure the following:  
+```yaml
+bindings: { field: "Adapter1.addFirst, Adapter2.addFirst" }
+```  
+To bind the execute method, the bindings should be configured like this:  
+```yaml
+bindings: { runAdapter: "AdditionAdapter" }
+```  
+This will call the AdditionAdapter.execute() method.  
+And for both field and method:  
+```yaml
+bindings: { field: "AdditionAdapter.addFirst", runAdapter: "AdditionAdapter" }
+```  
+### Adapters Registration
+Well, we have an adapter class and the binding configuration. To make this work together, we should _register_ our adapter in the MenuWalker:  
+```java
+MenuWalkerInitiator.initMenu(inputStream)
+    .registerAdapter(new AdditionAdapter())
+    .run();
+```  
+Now the menu system will find our adapter and link it.
