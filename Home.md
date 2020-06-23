@@ -215,5 +215,49 @@ MenuWalkerInitiator.initMenu(inputStream)
     .run();
 ```
 # Input Check
-
+One of the most often asked questions about menus is the input text validation, and Scenario library has the answer.  
+The input checking mechanism is very similar to Menu System Validations but it is applied to the menus instead of all the menu system.  
+Of course, you can validate the fields values in the specified adapters, but this won't be able to make user enter the value again until it is correct.  
+How to validate the menu input:  
+1. Create a new class extending org.prifizapps.menuentities.input.AbstractInputRule abstract class (let it be PositiveValueCheck) and implement the following abstract methods:
+   - String getErrorMessage() - the error message to be displayed if the rule is violated.  
+E.g. "The value should be positive".
+   - String getRuleDefName() - the rule unique name. The menu system will lookup the rule implementation by this name.  
+E.g. "PositiveValueCheck"
+   - boolean isPassed(String input) - the rule check implementation. Should return true if input is correct and false otherwise.  
+E.g. return Integer.parseInt(input) > 0;
+2. Open the menu configuration file (e.g. myfirstmenu.yml from the examples above), find the menu to be validated and configure the input rules for them:  
+  
+ ```yaml
+ # Add First Number Input
+  - name: "addFirst"
+    text: "Enter first value:"
+    gotoMenu: "addSecond"
+    inputRules:
+      - { rule: "PositiveValueCheck", errorMessage: "Non-positive values prohibited! Please try again." }
+    bindings: { field: "addFirst" }
+ ```  
+  As you can see, the errorMessage can be defined here, too. If it is specified in yaml config, it will override the return value of getErrorMessage() method, so you can define error messages for the same rule depending on the context.  
+  The "rule" attribute value should correspond the getRuleDefName() method return value.  
+  Oh, of course you can define as many rules as you want:  
+```yaml
+# Add First Number Input
+ - name: "addFirst"
+   text: "Enter first value:"
+   gotoMenu: "addSecond"
+   inputRules:
+     - { rule: "IsNumber", errorMessage: "First value should be a number" }
+     - { rule: "PositiveValueCheck", errorMessage: "Non-positive values prohibited! Please try again." }
+   bindings: { field: "addFirst" }
+```  
+The multiple rules will be processed in the same order as they are defined in config. So for the sample above, the input value first will be checked to be a number (to eliminate the input like "asdsf123omg") and then, if the first check passed, checked to be positive.  
+  
+3. And finally your rules classes should be registered like it was made earlier with Menu Validators:  
+```java
+AbstractInputRule positiveValueCheck = new PositiveValueCheck();
+MenuWalkerInitiator.initMenu(inputStream)
+        .withCustomInputProcessors(positive)
+        .run();
+```  
+That's it! The input processing is enabled.  
 # Input Alternatives (Shortcuts)
