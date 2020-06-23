@@ -219,7 +219,7 @@ One of the most often asked questions about menus is the input text validation, 
 The input checking mechanism is very similar to Menu System Validations but it is applied to the menus instead of all the menu system.  
 Of course, you can validate the fields values in the specified adapters, but this won't be able to make user enter the value again until it is correct.  
 How to validate the menu input:  
-1. Create a new class extending org.prifizapps.menuentities.input.AbstractInputRule abstract class (let it be PositiveValueCheck) and implement the following abstract methods:
+1. Create a new class extending _**org.prifizapps.menuentities.input.AbstractInputRule**_ abstract class (let it be PositiveValueCheck) and implement the following abstract methods:  
    - String getErrorMessage() - the error message to be displayed if the rule is violated.  
 E.g. "The value should be positive".
    - String getRuleDefName() - the rule unique name. The menu system will lookup the rule implementation by this name.  
@@ -261,3 +261,45 @@ MenuWalkerInitiator.initMenu(inputStream)
 ```  
 That's it! The input processing is enabled.  
 # Input Alternatives (Shortcuts)
+To choose one of the menu items, user will have to type the text (of course, case-insensitive) equal to the corresponding item's "text" attribute value.  
+For example, to choose the "No" option in the menu below, the user will have to type "No" text:  
+```yaml
+  - name: "exitWithConfirm"
+    text: "Do you want to exit?"
+    items:
+      - name: "yesItem"
+        text: "Yes"
+        gotoMenu: "exitMenu"
+      - name: "noItem"
+        text: "No"
+        gotoMenu: "home"
+```  
+Sometimes text may be long to explain the user the options to choose. In these cases, typing the whole text each time might be slow and annoying.  
+The Scenario support the shortcuts to deal with such situations.  
+To add the shortcuts or so-called input alternatives, the "inputAlternatives" should be added on the item level like this:  
+```yaml
+  - name: "exitWithConfirm"
+    text: "Do you want to exit?"
+    items:
+      - name: "yesItem"
+        text: "Yes"
+        inputAlternatives:
+          - "y"
+          - "yes"
+          - "+"
+        gotoMenu: "exitMenu"
+      - name: "noItem"
+        text: "No"
+        inputAlternatives:
+          - "n"
+          - "no"
+          - "-"
+        gotoMenu: "home"
+```  
+When the application using this menu configuration is launched, this menu will look like this:  
+<pre>
+Do you want to exit?
+	Yes (y, yes, +)
+	No (n, no, -)
+</pre>  
+Here, instead of "Yes" text, any comma-separated _case insensitive_ option can be typed ("y", "Y", "yes", "YES", "Yes", "yEs",..., or "+"). The same logic applies to "No" item.
