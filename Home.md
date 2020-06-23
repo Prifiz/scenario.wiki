@@ -225,7 +225,25 @@ E.g. "The value should be positive".
    - String getRuleDefName() - the rule unique name. The menu system will lookup the rule implementation by this name.  
 E.g. "PositiveValueCheck"
    - boolean isPassed(String input) - the rule check implementation. Should return true if input is correct and false otherwise.  
-E.g. return Integer.parseInt(input) > 0;
+E.g. return Integer.parseInt(input) > 0;  
+```java
+    public class PositiveValueCheck extends AbstractInputRule {
+        @Override
+        public String getErrorMessage() {
+            return "The value should be positive";
+        }
+
+        @Override
+        public String getRuleDefName() {
+            return "PositiveValueCheck";
+        }
+
+        @Override
+        public boolean isPassed(String input) {
+            return Integer.parseInt(input) > 0;
+        }
+    }
+```
 2. Open the menu configuration file (e.g. myfirstmenu.yml from the examples above), find the menu to be validated and configure the input rules for them:  
   
  ```yaml
