@@ -18,13 +18,12 @@ The main purpose of the scenario library is to delegate all the CLI menu handlin
 ***
 # Quick Start Guide
 ## Add the Dependency
-Add the following dependency to your project's pom.xml:  
-> :warning: _**WARNING! The release version is not published yet and will be ready when this wiki page is complete.**_
+Add the following dependency to your project's pom.xml:
 ```xml        
 <dependency>
-    <groupId>com.github.prifiz</groupId>
-    <artifactId>scenario</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+  <groupId>com.github.prifiz</groupId>
+  <artifactId>scenario</artifactId>
+  <version>1.0.0</version>
 </dependency>
 ```
 ## Menu Configuration
