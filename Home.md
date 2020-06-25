@@ -321,3 +321,6 @@ Do you want to exit?
 	No (n, no, -)
 </pre>  
 Here, instead of "Yes" text, any comma-separated _case insensitive_ option can be typed ("y", "Y", "yes", "YES", "Yes", "yEs",..., or "+"). The same logic applies to "No" item.
+
+# Example App
+The example application can be found here: https://github.com/Prifiz/simple-calc-example
